@@ -1,0 +1,146 @@
+{% extends "nav.html" %}
+
+{% block content %}
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Kanit', sans-serif; background: linear-gradient(135deg, #f0f9ff 0%, #ffffff 100%); }
+        .form-shadow { box-shadow: 0 20px 50px rgba(0, 172, 193, 0.1); }
+        .step-active { background-color: #00acc1; color: white; }
+    </style>
+    <title>กรอกข้อมูลสมัครสินเชื่อ</title>
+</head>
+<body class="min-h-screen py-10 px-4">
+
+    <div class="max-w-4xl mx-auto p-8">
+    
+
+        <div class="bg-white rounded-[2rem]  overflow-hidden form-shadow border border-slate-100">
+            
+            <div class="bg-slate-50 px-8 py-6 border-b border-slate-100">
+                <div class="flex items-center justify-between max-w-md mx-auto">
+                    <div class="flex flex-col items-center">
+                        <div class="w-10 h-10 rounded-full step-active flex items-center justify-center font-bold shadow-lg shadow-cyan-100">1</div>
+                        <span class="text-xs mt-2 font-medium text-cyan-600">ข้อมูลส่วนตัว</span>
+                    </div>
+                    <div class="flex-1 h-[2px] bg-slate-200 mx-4 -mt-6"></div>
+                    <div class="flex flex-col items-center">
+                        <div class="w-10 h-10 rounded-full bg-white border-2 border-slate-200 flex items-center justify-center font-bold text-slate-400">2</div>
+                        <span class="text-xs mt-2 font-medium text-slate-400">เอกสาร</span>
+                    </div>
+                    <div class="flex-1 h-[2px] bg-slate-200 mx-4 -mt-6"></div>
+                    <div class="flex flex-col items-center">
+                        <div class="w-10 h-10 rounded-full bg-white border-2 border-slate-200 flex items-center justify-center font-bold text-slate-400">3</div>
+                        <span class="text-xs mt-2 font-medium text-slate-400">ยืนยัน</span>
+                    </div>
+                </div>
+            </div>
+
+            <form class="p-8 md:p-12">
+                <h2 class="text-2xl font-bold text-slate-800 mb-8 flex items-center">
+                    <span class="w-2 h-8 bg-cyan-500 rounded-full mr-3"></span>
+                    ข้อมูลประกอบการพิจารณา
+                </h2>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    
+                    <div class="space-y-3">
+                        <label class="text-sm font-semibold text-slate-700">เพศ (Gender)</label>
+                        <div class="grid grid-cols-3 gap-3">
+                            <label class="relative cursor-pointer">
+                                <input type="radio" name="gender" class="peer sr-only" checked>
+                                <div class="text-center py-3 border border-slate-200 rounded-xl peer-checked:border-cyan-500 peer-checked:bg-cyan-50 peer-checked:text-cyan-600 transition">ชาย</div>
+                            </label>
+                            <label class="relative cursor-pointer">
+                                <input type="radio" name="gender" class="peer sr-only">
+                                <div class="text-center py-3 border border-slate-200 rounded-xl peer-checked:border-cyan-500 peer-checked:bg-cyan-50 peer-checked:text-cyan-600 transition">หญิง</div>
+                            </label>
+                            <label class="relative cursor-pointer">
+                                <input type="radio" name="gender" class="peer sr-only">
+                                <div class="text-center py-3 border border-slate-200 rounded-xl peer-checked:border-cyan-500 peer-checked:bg-cyan-50 peer-checked:text-cyan-600 transition">อื่นๆ</div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="space-y-3">
+                        <label class="text-sm font-semibold text-slate-700">สถานภาพการสมรส (Married)</label>
+                        <select class="w-full p-3.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-cyan-500 outline-none transition">
+                            <option>โสด</option>
+                            <option>สมรส</option>
+                            <option>หย่าร้าง / หม้าย</option>
+                        </select>
+                    </div>
+
+                    <div class="space-y-3">
+                        <label class="text-sm font-semibold text-slate-700">ระดับการศึกษา (Education)</label>
+                        <select class="w-full p-3.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-cyan-500 outline-none transition">
+                            <option>มัธยมศึกษาตอนปลาย / ปวช.</option>
+                            <option>อนุปริญญา / ปวส.</option>
+                            <option selected>ปริญญาตรี</option>
+                            <option>ปริญญาโทขึ้นไป</option>
+                        </select>
+                    </div>
+
+                    <div class="space-y-3">
+                        <label class="text-sm font-semibold text-slate-700">รายได้ต่อเดือน (Applicant Income)</label>
+                        <div class="relative">
+                            <input type="number" class="w-full p-3.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-cyan-500 outline-none transition" placeholder="ระบุรายได้เฉลี่ยต่อเดือน">
+                            <span class="absolute right-4 top-3.5 text-slate-400 font-medium">บาท</span>
+                        </div>
+                    </div>
+
+                    <div class="md:col-span-2 space-y-4 bg-cyan-50 p-6 rounded-2xl border border-cyan-100">
+                        <div class="flex justify-between items-center">
+                            <label class="text-sm font-semibold text-cyan-800">วงเงินที่ขอกู้ (Loan Amount)</label>
+                            <span class="text-2xl font-bold text-cyan-600" id="amountDisplay">฿ 50,000</span>
+                        </div>
+                        <input type="range" min="5000" max="500000" step="5000" value="50000" class="w-full h-2 bg-cyan-200 rounded-lg appearance-none cursor-pointer accent-cyan-600" oninput="document.getElementById('amountDisplay').innerText = '฿ ' + Number(this.value).toLocaleString()">
+                        <div class="flex justify-between text-xs text-cyan-500">
+                            <span>5,000</span>
+                            <span>500,000</span>
+                        </div>
+                    </div>
+
+                    <div class="md:col-span-2 space-y-3">
+                        <label class="text-sm font-semibold text-slate-700">ประวัติเครดิต (Credit History)</label>
+                        <p class="text-xs text-slate-500">คุณมีภาระหนี้สินหรือการชำระล่าช้ากับสถาบันการเงินอื่นหรือไม่?</p>
+                        <div class="flex space-x-6 mt-2">
+                            <label class="flex items-center cursor-pointer group">
+                                <input type="radio" name="credit" class="w-5 h-5 border-slate-300 text-cyan-600 focus:ring-cyan-500">
+                                <span class="ml-2 text-slate-600 group-hover:text-cyan-600">ไม่มี / ชำระตรงเวลาเสมอ</span>
+                            </label>
+                            <label class="flex items-center cursor-pointer group">
+                                <input type="radio" name="credit" class="w-5 h-5 border-slate-300 text-cyan-600 focus:ring-cyan-500">
+                                <span class="ml-2 text-slate-600 group-hover:text-cyan-600">เคยมีประวัติชำระล่าช้า</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-12 flex flex-col items-center justify-center">
+                    <button>
+                        <a href="/doc/" class="w-full md:w-auto min-w-[280px] bg-gradient-to-r from-pink-500 to-pink-600 text-white text-xl font-bold px-12 py-4 rounded-full shadow-xl shadow-pink-200 hover:scale-105 transition-all border-4 border-white">
+                            ถัดไป
+                        </a>
+                    </button>
+                    <p class="mt-6 text-xs text-slate-400 flex items-center">
+                        <svg class="w-4 h-4 mr-1 text-green-500" fill="currentColor" viewBox="0 0 20 20"><path d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z"></path></svg>
+                        ความปลอดภัยระดับธนาคาร ข้อมูลของคุณจะถูกเข้ารหัส
+                    </p>
+                </div>
+            </form>
+        </div>
+
+        <div class="mt-8 p-8 text-center text-slate-400 text-sm">
+            ต้องการความช่วยเหลือ? ติดต่อฝ่ายบริการลูกค้า <span class="text-blue-600 font-bold">02-XXX-XXXX</span>
+        </div>
+    </div>
+
+</body>
+</html>
+{% endblock %}
