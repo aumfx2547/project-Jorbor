@@ -7,4 +7,5 @@ urlpatterns = [
     path("form/", form),
     path("doc/", doc),
     path("verify/", verify),
+    path("predict_loan/", predict_loan),
 ]
